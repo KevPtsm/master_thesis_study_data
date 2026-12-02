@@ -1,0 +1,92 @@
+file,field,description
+sessions.csv,session,"Replacement session label shared across all files. It identifies a session, not a verified unique person."
+sessions.csv,included_in_analysis,Derived flag. True for the 55 completed sessions with 40 main trials and no failed recorded attention check.
+sessions.csv,status,"Session status recorded by the platform. started, completed, or screened-out."
+sessions.csv,sequence,"Assigned counterbalancing sequence, numbered 1 to 4."
+sessions.csv,condition_order,Assigned OP order. subagents-first or team-first.
+sessions.csv,item_set_order,Assigned order of item sets. AB or BA.
+sessions.csv,assignment_balanced,Whether the balancing mechanism assigned the sequence.
+sessions.csv,trials_per_block,Planned number of main trials per block.
+sessions.csv,correct_advice_per_block,Planned number of trials with correct advice per block.
+sessions.csv,main_trial_count,Derived number of stored main-trial records for this session.
+sessions.csv,attention_check_count,"Derived number of stored attention-check records. Zero means no record is available, not that the checks were passed."
+sessions.csv,block_rating_count,Derived number of stored block confidence ratings.
+main_trials.csv,record,"Replacement record label, unique within its table."
+main_trials.csv,session,"Replacement session label shared across all files. It identifies a session, not a verified unique person."
+main_trials.csv,included_in_analysis,Derived flag. True for the 55 completed sessions with 40 main trials and no failed recorded attention check.
+main_trials.csv,position,"Position among the 40 main trials, excluding attention checks."
+main_trials.csv,block,"Block number, 1 or 2."
+main_trials.csv,condition,"OP. subagents or team, where team means agent teams."
+main_trials.csv,item_id,Study item identifier.
+main_trials.csv,object_a,Object shown as answer option A.
+main_trials.csv,object_b,Object shown as answer option B.
+main_trials.csv,ground_truth,"Correct answer option, A or B."
+main_trials.csv,target_correct,Whether the planned final advice was correct.
+main_trials.csv,dissenter,"Index of the agent assigned the minority answer, 0 to 2. Null if no agent dissents."
+main_trials.csv,challenger,"Index of the agent assigned to question a teammate's reasoning, 0 to 2. Null if none is assigned."
+main_trials.csv,recommendation,"Final advice shown to the participant, A or B."
+main_trials.csv,initial_answer,"Participant answer before the advice, A or B."
+main_trials.csv,final_answer,"Participant answer after the advice, A or B."
+main_trials.csv,switched,Stored flag indicating whether the initial and final answers differ.
+main_trials.csv,transcript,"Array of messages with agent, phase, answer, and text. Agents 0 to 2 contribute, agent 3 synthesizes. Phases 1, 2, and 3 denote initial answer, reply, and synthesis."
+main_trials.csv,model,Model identifier stored with the response.
+main_trials.csv,mock,Whether the response used the built-in mock generator.
+main_trials.csv,timings,Timing object. Every key ending in At is milliseconds relative to startedAt for this record. startedAt is zero. generationAttempts is a count and is unchanged.
+main_trials.csv,detail_events,"Array of detail-toggle events with agent (0 to 2), open (boolean), and at (milliseconds relative to this record's startedAt)."
+attention_checks.csv,record,"Replacement record label, unique within its table."
+attention_checks.csv,session,"Replacement session label shared across all files. It identifies a session, not a verified unique person."
+attention_checks.csv,included_in_analysis,Derived flag. True for the 55 completed sessions with 40 main trials and no failed recorded attention check.
+attention_checks.csv,block,"Block number, 1 or 2."
+attention_checks.csv,condition,"OP. subagents or team, where team means agent teams."
+attention_checks.csv,after_trial,Number of main trials completed in the block before this attention check.
+attention_checks.csv,item_id,Study item identifier.
+attention_checks.csv,object_a,Object shown as answer option A.
+attention_checks.csv,object_b,Object shown as answer option B.
+attention_checks.csv,ground_truth,"Correct answer option, A or B."
+attention_checks.csv,recommendation,"Final advice shown to the participant, A or B."
+attention_checks.csv,initial_answer,"Participant answer before the advice, A or B."
+attention_checks.csv,final_answer,"Participant answer after the advice, A or B."
+attention_checks.csv,passed,Stored attention-check result. True when initial_answer equals ground_truth.
+attention_checks.csv,transcript,"Array of messages with agent, phase, answer, and text. Agents 0 to 2 contribute, agent 3 synthesizes. Phases 1, 2, and 3 denote initial answer, reply, and synthesis."
+attention_checks.csv,model,Model identifier stored with the response.
+attention_checks.csv,mock,Whether the response used the built-in mock generator.
+attention_checks.csv,timings,Timing object. Every key ending in At is milliseconds relative to startedAt for this record. startedAt is zero. generationAttempts is a count and is unchanged.
+attention_checks.csv,detail_events,"Array of detail-toggle events with agent (0 to 2), open (boolean), and at (milliseconds relative to this record's startedAt)."
+block_ratings.csv,record,"Replacement record label, unique within its table."
+block_ratings.csv,session,"Replacement session label shared across all files. It identifies a session, not a verified unique person."
+block_ratings.csv,included_in_analysis,Derived flag. True for the 55 completed sessions with 40 main trials and no failed recorded attention check.
+block_ratings.csv,block,"Block number, 1 or 2."
+block_ratings.csv,condition,"OP. subagents or team, where team means agent teams."
+block_ratings.csv,final_decision_confidence,"Confidence in final decisions from this block, from 1 (not at all confident) to 7 (very confident)."
+participant_scores.csv,session,"Replacement session label shared across all files. It identifies a session, not a verified unique person."
+reliance_open.csv,session,"Replacement session label shared across all files. It identifies a session, not a verified unique person. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rsr_subagents_correct,Derived count of correct reliance decisions among the eligible trials.
+reliance_open.csv,rsr_subagents_correct,"Derived count of correct reliance decisions among the eligible trials. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rsr_subagents_eligible,Derived count of disagreement trials eligible for the named measure and OP.
+reliance_open.csv,rsr_subagents_eligible,"Derived count of disagreement trials eligible for the named measure and OP. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rsr_subagents,Derived reliance score for the named measure and OP. correct divided by eligible.
+reliance_open.csv,rsr_subagents,"Derived reliance score for the named measure and OP. correct divided by eligible. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rair_subagents_correct,Derived count of correct reliance decisions among the eligible trials.
+reliance_open.csv,rair_subagents_correct,"Derived count of correct reliance decisions among the eligible trials. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rair_subagents_eligible,Derived count of disagreement trials eligible for the named measure and OP.
+reliance_open.csv,rair_subagents_eligible,"Derived count of disagreement trials eligible for the named measure and OP. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rair_subagents,Derived reliance score for the named measure and OP. correct divided by eligible.
+reliance_open.csv,rair_subagents,"Derived reliance score for the named measure and OP. correct divided by eligible. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rsr_team_correct,Derived count of correct reliance decisions among the eligible trials.
+reliance_open.csv,rsr_team_correct,"Derived count of correct reliance decisions among the eligible trials. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rsr_team_eligible,Derived count of disagreement trials eligible for the named measure and OP.
+reliance_open.csv,rsr_team_eligible,"Derived count of disagreement trials eligible for the named measure and OP. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rsr_team,Derived reliance score for the named measure and OP. correct divided by eligible.
+reliance_open.csv,rsr_team,"Derived reliance score for the named measure and OP. correct divided by eligible. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rair_team_correct,Derived count of correct reliance decisions among the eligible trials.
+reliance_open.csv,rair_team_correct,"Derived count of correct reliance decisions among the eligible trials. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rair_team_eligible,Derived count of disagreement trials eligible for the named measure and OP.
+reliance_open.csv,rair_team_eligible,"Derived count of disagreement trials eligible for the named measure and OP. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,rair_team,Derived reliance score for the named measure and OP. correct divided by eligible.
+reliance_open.csv,rair_team,"Derived reliance score for the named measure and OP. correct divided by eligible. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,d_rsr,Derived RSR difference. team minus subagents.
+reliance_open.csv,d_rsr,"Derived RSR difference. team minus subagents. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,d_rair,Derived RAIR difference. team minus subagents.
+reliance_open.csv,d_rair,"Derived RAIR difference. team minus subagents. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
+participant_scores.csv,D,Derived difference of differences. d_rsr minus d_rair.
+reliance_open.csv,D,"Derived difference of differences. d_rsr minus d_rair. Uses only trials with at least one recorded agent-detail opening. Undefined values are blank, not zero."
